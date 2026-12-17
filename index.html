@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduAI - Learn Smart</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#0A1931;color:#fff;padding-bottom:100px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.logo{background:#FFC107;color:#000;padding:7px 14px;border-radius:20px;font-weight:900}
+.topr{display:flex;gap:8px}.ic{width:36px;height:36px;background:#1A2E4F;border-radius:50%;display:flex;align-items:center;justify-content:center}
+h1{font-size:28px;line-height:1.15;padding:0 16px;margin:8px 0}h1 span{color:#FFC107}
+.search{margin:12px 16px;background:#fff;color:#333;padding:14px;border-radius:25px;font-size:14px}
+.stats{display:flex;gap:10px;padding:0 16px}.card{flex:1;background:#1A2E4F;padding:14px;border-radius:16px}.card b{font-size:20px}
+.trust{margin:14px 16px;background:#FFC107;color:#000;padding:14px;border-radius:16px}
+.trust b{font-size:16px}.trust p{margin:5px 0;font-size:13px}
+h3{padding:0 16px;color:#9AA8C0;font-size:12px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px}
+.item{background:#1A2E4F;padding:14px 4px;border-radius:16px;text-align:center;font-size:11px;cursor:pointer}.item div{font-size:22px}
+.section{margin:12px 16px;background:#1A2E4F;padding:14px;border-radius:16px;font-size:14px}
+.btn{background:#FFC107;color:#000;border:0;padding:12px;border-radius:20px;font-weight:800;width:100%;margin-top:8px;font-size:14px}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:0;margin-top:8px;font-size:14px}
+.page{display:none}.page.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0F2548;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #223;z-index:99}
+.nav button{background:none;border:0;color:#fff;font-size:11px}.nav button.active{color:#FFC107}
+.askbtn{background:#FFC107!important;color:#000!important;width:56px;height:56px;border-radius:50%;font-size:24px;margin-top:-28px}
+.note{margin:10px 16px;background:#1A2E4F;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.note small{color:#9AA8C0}.pro{margin:12px 16px;background:#1A2E4F;padding:16px;border-radius:16px;border:2px solid #FFC107}
+.sub{margin:8px 16px;background:#162A4D;padding:12px;border-radius:12px}
+.pill{display:inline-block;background:#FFC107;color:#000;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:3px}
+</style></head><body>
+<div class="top"><div class="logo">🎓 EduAI</div><div class="topr"><div class="ic">🔍</div><div class="ic">🔔</div><div class="ic" style="background:#FFC107;color:#000">J</div></div></div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<h1>Hello Jenkwe 👋<br>I'm here to help and<br><span>support you.</span></h1>
+<div class="search" onclick="go('ask')">🔍 Ask me anything — JAMB, assignment...</div>
+<div class="stats"><div class="card">🔥<br><b>1 day</b><br>streak<br><small>Keep it going!</small></div><div class="card">⭐<br><b>0 pts</b><br>Total points</div></div>
+<div class="trust">✅ <b>BUILT FOR JAMB & WAEC / NECO</b><p>✓ Follows 2027 JAMB Syllabus</p><p>✓ WAEC & NECO Past Questions Inside</p><p>✓ Trusted by 500+ Nigerian Students</p><p>✓ JAMB + WAEC Answers Explained Step-by-Step</p></div>
+<h3>QUICK ACTIONS</h3><div class="grid" id="quick"></div>
+<div class="section"><b>📺 CBT MOCK - JAMB</b><p>Practice real JAMB CBT style. 180 questions, timer, instant score.</p><button class="btn" onclick="startCBT()">Start JAMB Mock Now →</button><div id="cbtBox"></div></div>
+<div class="section"><b>EDUAI COMMUNITY</b><p>Join our WhatsApp community<br><small>Exam updates, study tips and announcements</small></p></div>
+<div class="section"><b>CONTINUE LEARNING</b><p>Start your first lesson</p><button class="btn" onclick="go('notes')">Open Notes →</button></div>
+<div class="section"><b>🔥 TRENDING</b><p>• JAMB 2027 syllabus changes</p><p>• Photosynthesis made simple</p><p>• WAEC Maths: Quadratic Equation trick</p></div>
+<div class="section" style="background:#FFC107;color:#000"><b>⭐ Loved by students across Nigeria</b><p>Read what they say about EduAI</p></div>
+</div>
+
+<!-- NOTES -->
+<div id="notes" class="page"><h1>Notes library</h1><p style="padding:0 16px;color:#9AA8C0">Nursery to SS3 — every class, every subject, every topic.</p><div id="notesList"></div><div id="noteDetail" style="padding:0 16px"></div></div>
+
+<!-- ASK -->
+<div id="ask" class="page"><h1>Hello, Jenkwe</h1><p style="padding:0 16px">What would you like to learn or solve today?</p>
+<div class="section" onclick="askAI('Solve step by step: 3x + 5 = 2x + 17 and give 2 JAMB practice questions')">∑ <b>Solve a maths problem</b><br><small>Solve this step by step: 3x + 5 = 2x + 17</small></div>
+<div class="section" onclick="askAI('Explain photosynthesis in simple words with Nigerian example + WAEC exam tip')">🧪 <b>Explain a science topic</b><br><small>Explain photosynthesis in simple words</small></div>
+<div class="section" onclick="askAI('Give WAEC essay outline: Technology has done more harm than good')">📝 <b>Help with an essay</b><br><small>WAEC argumentative essay outline</small></div>
+<div class="section" onclick="askAI('Give me 5 JAMB English questions with answers and explanation')">📚 <b>JAMB Questions</b><br><small>5 JAMB questions with answers</small></div>
+<div class="section" onclick="askAI('Give me 5 WAEC questions with answers')">🎓 <b>WAEC / NECO Questions</b><br><small>5 WAEC questions with answers</small></div>
+<div class="section"><b>Ask EduAI anything...</b><textarea id="q" rows="3" placeholder="Type JAMB, WAEC, assignment question..."></textarea><button class="btn" onclick="askAI(document.getElementById('q').value)">Ask EduAI ✨</button><div id="ans" style="margin-top:12px;white-space:pre-wrap;line-height:1.5"></div></div></div>
+
+<!-- PRO -->
+<div id="pro" class="page"><h1>EDUAI PRO<br><span>Everything you need, unlocked.</span></h1>
+<div class="pro"><b>Monthly</b><h2>₦1,000</h2><small>Try Pro for one month</small><br><button class="btn" onclick="alert('To pay: Transfer ₦1,000 and upload receipt on WhatsApp. We go send you access code.')">Choose Monthly</button></div>
+<div class="pro"><b>Termly - MOST POPULAR</b><h2>₦1,525</h2><small>Covers one school term</small><br><button class="btn" onclick="alert('To pay: Transfer ₦1,525 and upload receipt. We go send you access code.')">Choose Termly</button></div>
+<div class="pro"><b>Yearly</b><h2>₦3,000</h2><small>Best value - a full year</small><br><button class="btn" onclick="alert('To pay: Transfer ₦3,000 and upload receipt. We go send you access code.')">Choose Yearly</button></div>
+<div class="section"><b>HOW IT WORKS</b><p>1. Pick a plan and transfer exact amount.<br>2. Upload payment receipt.<br>3. We check and send access code.<br>4. Enter code — Pro unlocks instantly.</p><input id="code" placeholder="Enter access code"><button class="btn" onclick="if(document.getElementById('code').value=='EDUAI-PRO'){localStorage.setItem('pro','yes');alert('PRO UNLOCKED! 🎉')}else alert('Wrong code. Contact support.')">Unlock Pro 🔑</button></div></div>
+
+<!-- PROFILE -->
+<div id="profile" class="page"><div style="text-align:center"><div style="width:80px;height:80px;background:#FFC107;border-radius:50%;margin:20px auto;display:flex;align-items:center;justify-content:center;font-size:36px;color:#000;font-weight:900">J</div><h2 style="margin:0">Jenkwe Daniel</h2><p>SS2</p><span class="pill">🔥 1 day streak</span> <span class="pill">⭐ 0 points</span></div>
+<div class="section" onclick="go('pro')">👑 <b>Go Pro — ₦1,000 / month</b><br><small>Unlock all notes and unlimited AI</small></div>
+<div class="section">📈 My progress<br><small>Scores, strengths and badges</small></div>
+<div class="section">🗂️ My flashcards<br><small>Saved revision card sets</small></div>
+<div class="section">🔔 Notifications<br><small>Quiz results, badges and alerts</small></div>
+<div class="section">🏆 Daily leaderboard<br><small>Top students by score and streak</small></div>
+<div class="section">⚙️ My settings<br><small>Preferences, language, account</small></div>
+<div class="section"><b>Gemini API Key (for real AI)</b><input id="key" placeholder="Paste Gemini Key here..."><button class="btn" onclick="localStorage.setItem('k',document.getElementById('key').value);alert('Key saved! Go to Ask and ask anything.')">Save Key ✅</button><p><small>Your key saves for your phone only. Never share am for WhatsApp.</small></p></div>
+<div class="section"><b>HOW TO PUT FOR GITHUB + RENDER</b><p>1. GitHub → New Repo → eduai<br>2. Upload this file as index.html<br>3. Render → New Static Site → Connect eduai → Publish Directory: .<br>4. Done! Render go give you live link.</p></div></div>
+
+<div class="nav">
+<button onclick="go('home',this)" class="active">🏠<br>Home</button>
+<button onclick="go('notes',this)">📖<br>Notes</button>
+<button onclick="go('ask',this)" class="askbtn">✨</button>
+<button onclick="go('pro',this)">👑<br>Pro</button>
+<button onclick="go('profile',this)">👤<br>Profile</button>
+</div>
+<script>
+const acts=[["📺","CBT Mock"],["✏️","Essay Marker"],["❓","Question Bank"],["📖","Practice"],["📝","Notes"],["📷","Picture Solver"],["🎤","Voice Teacher"],["🗂️","Flashcards"],["✨","AI Quiz"],["⚡","Daily Challenge"],["📈","My Progress"],["🎯","My Score"],["🎨","AI Images"],["💬","Student Chat"]];
+document.getElementById('quick').innerHTML=acts.map(a=>`<div class="item" onclick="go('ask')"><div>${a[0]}</div>${a[1]}</div>`).join('');
+const classes=[["Nursery 1","6 subjects","36 topics"],["Nursery 2","6 subjects","40 topics"],["Primary 1","12 subjects","96 topics"],["Primary 2","12 subjects","96 topics"],["Primary 3","12 subjects","96 topics"],["Primary 4","13 subjects","104 topics"],["Primary 5","16 subjects","128 topics"],["Primary 6","16 subjects","128 topics"],["JSS1","17 subjects","154 topics"],["JSS2","17 subjects","154 topics"],["JSS3","17 subjects","154 topics"],["SSS1","24 subjects","238 topics"],["SSS2","24 subjects","238 topics"],["SSS3","24 subjects","238 topics"]];
+const subjects={"Nursery 1":["English","Maths","Basic Science","Social Studies","CRS","Rhymes"],"Primary 1":["English","Maths","Basic Science","Social Studies","CRS","Verbal Reasoning","Quantitative","Computer","Civic","Agric"],"JSS1":["English","Maths","Basic Science","Social Studies","CRS","Basic Tech","Computer","Business Studies","French"],"SSS1":["English","Maths","Biology","Chemistry","Physics","Economics","Government","Literature","CRS","Further Maths","Geography","Commerce"],"SSS2":["English","Maths","Biology","Chemistry","Physics","Economics","Government","Literature","CRS","Further Maths"],"SSS3":["English","Maths","Biology","Chemistry","Physics","Economics","Government","Literature","CRS","Further Maths"]};
+document.getElementById('notesList').innerHTML=classes.map(c=>`<div class="note" onclick="showNotes('${c[0]}')"><div><b>${c[0]}</b><br><small>${c[1]} • ${c[2]}</small></div><span>→</span></div>`).join('');
+function showNotes(cls){let subs=subjects[cls]||["English","Maths","Biology","Chemistry","Physics","Economics","Government","CRS"];document.getElementById('noteDetail').innerHTML=`<h2>${cls} Subjects</h2>`+subs.map(s=>`<div class="sub" onclick="askAI('Teach me ${s} for ${cls} like Nigerian teacher. Give notes, 3 examples, 5 JAMB/WAEC questions with answers')"><b>${s}</b><br><small>Tap to learn ${s} with EduAI →</small></div>`).join('')+`<button class="btn" onclick="document.getElementById('noteDetail').innerHTML=''">Close</button>`;go('notes');document.getElementById('noteDetail').scrollIntoView()}
+function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');window.scrollTo(0,0)}
+function startCBT(){document.getElementById('cbtBox').innerHTML=`<p><b>Q1: If 3x+5=2x+17, x=?</b><br><button class="btn" onclick="alert('Correct! x=12 🎉')">A) 12</button><button class="btn" onclick="alert('Try again')">B) 10</button><button class="btn" onclick="alert('Try again')">C) 7</button></p><p><b>Q2: Photosynthesis takes place in?</b><br><button class="btn" onclick="alert('Correct! Chloroplast 🎉')">A) Chloroplast</button><button class="btn" onclick="alert('Try again')">B) Mitochondria</button></p><p>Full CBT with 180 questions go unlock for Pro.</p>`}
+async function askAI(q){if(!q)return alert('Type question first');go('ask');document.getElementById('ans').innerText='Thinking... 🤔 EduAI dey reason your question...';let key=localStorage.getItem('k');if(!key){document.getElementById('ans').innerText='DEMO ANSWER for: '+q+'\n\n✅ STEP 1: Understand the question\n✅ STEP 2: Solve / Explain simply with Nigerian example\n✅ STEP 3: Exam Tip for JAMB/WAEC\n✅ STEP 4: 2 Practice Questions\n\n👉 To get REAL AI answer: Go to Profile → paste your Gemini Key → Save Key → come back and ask again. It will use real AI.';return}
+try{let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'You are EduAI, Nigerian teacher for JAMB/WAEC/NECO. Explain simply, step-by-step, with Nigerian example, give exam tip and 2 practice questions. Question: '+q}]}]})});let d=await r.json();document.getElementById('ans').innerText=d.candidates[0].content.parts[0].text}catch(e){document.getElementById('ans').innerText='Error: Check your key for Profile. '+e}}
+</script></body></html>
